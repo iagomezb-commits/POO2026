@@ -1,4 +1,4 @@
-# Manual de usuario y casos de uso — entrega 2
+# Manual de usuario y casos de uso
 
 ## 1. Inicio y configuración
 
@@ -19,36 +19,45 @@ Los textos se guardan en mayúsculas, admiten tildes y hasta 120 caracteres impr
 Los casos describen el resultado esperado; las opciones de menú indicadas son las que ve la persona que usa el programa.
 
 ### CU01 — Registrar libro
-- **Actor:** operador de biblioteca. **Precondición:** estar en Libros; identificador no registrado.
+- **Actor:** operador de biblioteca.
+- **Precondición:** identificador no registrado.
 - **Flujo:** elegir `1`; digitar identificador, título, autor, género y fecha de publicación.
 - **Resultado:** se guarda el libro como disponible y se confirma el registro.
 - **Alternativas:** identificador duplicado impide el registro; fecha inválida se vuelve a pedir; `/CANCELAR` lo abandona.
 
 ### CU02 — Actualizar estado de libro
-- **Actor:** operador. **Precondición:** libro registrado y no prestado.
+- **Actor:** operador.
+- **Precondición:** libro registrado y no prestado.
 - **Flujo:** en Libros elegir `2`, escribir identificador; revisar estado y elegir `1` para cambiar entre disponible y en mantenimiento.
-- **Resultado:** se guarda el nuevo estado. `0` cancela.
-- **Alternativas:** si no existe se informa; si está prestado, debe registrarse su devolución en Préstamos.
+- **Resultado exitoso:** se guarda el nuevo estado. 
+- **Alternativas:** `0` cancela. si no existe se informa; si está prestado, debe registrarse su devolución en Préstamos.
 
 ### CU03 — Consultar disponibilidad o datos del libro
-- **Actor:** operador. **Precondición:** conocer el identificador.
+- **Actor:** operador.
+- **Precondiciónes:** El libro debe estar registrado. Se debe conocer el identificador.
 - **Flujo:** en Libros elegir `3` para disponibilidad o `4` para información completa; digitar identificador.
-- **Resultado:** se muestra la información. Si no existe, se informa. La opción `5` muestra hasta 100 libros para ayudar a encontrar identificadores.
+- **Resultado:** se muestra la información.
+- **Alternativas:** Si no existe, se informa.
 
 ### CU04 — Registrar usuario
-- **Actor:** operador. **Precondición:** documento no registrado.
+- **Actor:** operador.
+- **Precondiciones:** documento no registrado.
 - **Flujo:** en Usuarios elegir `1`; digitar documento, nombre, apellido, dirección, teléfono y correo.
-- **Resultado:** se guarda el usuario. Un documento duplicado impide guardarlo; el teléfono y el correo se validan antes de guardar.
+- **Resultado:** se guarda el usuario. 
+- **Alternativas:** Se informa el motivo de la falla (Un documento duplicado impide guardarlo; el teléfono y el correo se validan antes de guardar).
 
 ### CU05 — Actualizar contacto
-- **Actor:** operador. **Precondición:** usuario registrado.
+- **Actor:** operador.
+- **Precondición:** usuario registrado.
 - **Flujo:** en Usuarios elegir `2`, digitar documento, revisar los datos actuales, elegir dirección (`1`), teléfono (`2`) o correo (`3`) y escribir el dato nuevo.
-- **Resultado:** se actualiza solo el dato elegido. `0` o `/CANCELAR` cancela; se informa si el usuario no existe.
+- **Resultado:** se actualiza solo el dato elegido.
+- **Alternativas:** `0` o `/CANCELAR` cancela; se informa si el usuario no existe.
 
 ### CU06 — Consultar usuario
 - **Actor:** operador. **Precondición:** conocer el documento.
 - **Flujo:** en Usuarios elegir `3` y escribir el documento.
-- **Resultado:** se muestran los datos registrados o se informa que no existe. La opción `4` muestra hasta 100 usuarios.
+- **Resultado:** se muestran los datos registrados.
+- **Alternativas:** Se informa que no existe.
 
 ### CU07 — Registrar préstamo y enviar comprobante
 - **Actor:** operador. **Precondiciones:** usuario y libro registrados; libro disponible; usuario sin préstamos pendientes de devolución.
@@ -60,21 +69,25 @@ Los casos describen el resultado esperado; las opciones de menú indicadas son l
 ### CU08 — Registrar devolución
 - **Actor:** operador. **Precondición:** préstamo existente sin devolver; conocer su número.
 - **Flujo:** en Préstamos elegir `2`, escribir número, revisar información y estado, y confirmar con `1`.
-- **Resultado:** el préstamo queda devuelto y el libro disponible. `0` cancela; se informa si ya fue devuelto o no existe. La opción `5` ayuda a encontrar números.
+- **Resultado:** el préstamo queda devuelto y el libro disponible.
+- **Alternativas:** `0` cancela; se informa si ya fue devuelto o no existe.
 
 ### CU09 — Consultar historial de préstamos
 - **Actor:** operador. **Precondición:** usuario registrado.
 - **Flujo:** en Préstamos elegir `3`, escribir documento; si hay más registros, digitar `1` para avanzar o `0` para volver.
-- **Resultado:** se muestran páginas de hasta 100 hasta recorrer todo el historial, con estado vigente, vencido o devuelto. Un préstamo sin devolver vence al día siguiente de su fecha pactada.
+- **Resultado:** se muestran páginas de hasta 100 hasta recorrer todo el historial, con estado vigente, vencido o devuelto.
+- **Nota:** Un préstamo sin devolver vence al día siguiente de su fecha pactada.
 
 ### CU10 — Generar y enviar nuevamente un comprobante
 - **Actor:** operador. **Precondición:** préstamo existente; configuración e internet para el envío.
 - **Flujo:** en Préstamos elegir `4`, digitar el número.
-- **Resultado:** se genera nuevamente el PDF y se intenta enviarlo al correo actual del usuario; el préstamo no cambia. Si falla, se informa y se puede reintentar.
+- **Resultado:** se genera nuevamente el PDF y se intenta enviarlo al correo actual del usuario; el préstamo no cambia.
+- **Alternativas:** Si falla, se informa y se puede reintentar.
 
 ### CU11 — Consultar muestras
 - **Actor:** operador. **Flujo:** elegir Libros `5`, Usuarios `4` o Préstamos `5`.
-- **Resultado:** se muestran hasta 100 registros de ese módulo; no es el historial completo. En una base vacía se informa que no hay registros.
+- **Resultado:** se muestran hasta 100 registros de ese módulo; no es el historial completo.
+- **Alternativas:** En una base vacía se informa que no hay registros.
 
 ## 4. Problemas frecuentes
 
