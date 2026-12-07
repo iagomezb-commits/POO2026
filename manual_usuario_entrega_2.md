@@ -54,38 +54,44 @@ Los casos describen el resultado esperado; las opciones de menú indicadas son l
 - **Alternativas:** `0` o `/CANCELAR` cancela; se informa si el usuario no existe.
 
 ### CU06 — Consultar usuario
-- **Actor:** operador. **Precondición:** conocer el documento.
+- **Actor:** operador.
+- **Precondición:** Que el usuario exista. Conocer el documento.
 - **Flujo:** en Usuarios elegir `3` y escribir el documento.
 - **Resultado:** se muestran los datos registrados.
 - **Alternativas:** Se informa que no existe.
 
 ### CU07 — Registrar préstamo y enviar comprobante
-- **Actor:** operador. **Precondiciones:** usuario y libro registrados; libro disponible; usuario sin préstamos pendientes de devolución.
+- **Actor:** operador.
+- **Precondiciones:** usuario y libro registrados; libro disponible; usuario sin préstamos pendientes de devolución.
 - **Flujo:** en Préstamos elegir `1`; digitar documento e identificador. El sistema muestra la fecha actual; digitar la fecha pactada en `dd/mm/aaaa`.
 - **Resultado:** se registra el préstamo y el libro pasa a prestado. Se genera automáticamente el PDF y se intenta enviar al correo del usuario.
 - **Alternativas:** la fecha anterior a la de inicio se rechaza. Se informa si el libro no está disponible o el usuario tiene un préstamo sin devolver, incluso vencido. Si falla el PDF o el correo, el préstamo se conserva y puede reintentarse con la opción `4`. `/CANCELAR` antes de guardar abandona el registro.
 - **Ejemplo:** si el sistema muestra inicio `05/07/2026`, se puede pactar devolución `05/07/2026` o `20/07/2026`, no `04/07/2026`.
 
 ### CU08 — Registrar devolución
-- **Actor:** operador. **Precondición:** préstamo existente sin devolver; conocer su número.
+- **Actor:** operador.
+- **Precondición:** préstamo existente sin devolver; conocer su identifiador unico.
 - **Flujo:** en Préstamos elegir `2`, escribir número, revisar información y estado, y confirmar con `1`.
 - **Resultado:** el préstamo queda devuelto y el libro disponible.
 - **Alternativas:** `0` cancela; se informa si ya fue devuelto o no existe.
 
 ### CU09 — Consultar historial de préstamos
-- **Actor:** operador. **Precondición:** usuario registrado.
+- **Actor:** operador.
+- **Precondición:** usuario registrado.
 - **Flujo:** en Préstamos elegir `3`, escribir documento; si hay más registros, digitar `1` para avanzar o `0` para volver.
 - **Resultado:** se muestran páginas de hasta 100 hasta recorrer todo el historial, con estado vigente, vencido o devuelto.
 - **Nota:** Un préstamo sin devolver vence al día siguiente de su fecha pactada.
 
 ### CU10 — Generar y enviar nuevamente un comprobante
-- **Actor:** operador. **Precondición:** préstamo existente; configuración e internet para el envío.
+- **Actor:** operador.
+- **Precondición:** préstamo existente; configuración e internet para el envío.
 - **Flujo:** en Préstamos elegir `4`, digitar el número.
 - **Resultado:** se genera nuevamente el PDF y se intenta enviarlo al correo actual del usuario; el préstamo no cambia.
 - **Alternativas:** Si falla, se informa y se puede reintentar.
 
 ### CU11 — Consultar muestras
-- **Actor:** operador. **Flujo:** elegir Libros `5`, Usuarios `4` o Préstamos `5`.
+- **Actor:** operador.
+- **Flujo:** elegir Libros `5`, Usuarios `4` o Préstamos `5`.
 - **Resultado:** se muestran hasta 100 registros de ese módulo; no es el historial completo.
 - **Alternativas:** En una base vacía se informa que no hay registros.
 
