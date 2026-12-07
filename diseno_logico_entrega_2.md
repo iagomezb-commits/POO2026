@@ -1,4 +1,4 @@
-# Diseño lógico orientado a objetos — entrega 2
+# Diseño lógico orientado a objetos
 
 ## Alcance
 
