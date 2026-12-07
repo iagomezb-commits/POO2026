@@ -1,4 +1,4 @@
-# Documentación técnica — entrega 2
+# Documentación técnica
 
 ## 1. Arquitectura y alcance
 
